@@ -4,7 +4,7 @@
 const CONFIG = {
   name: "Rehux",
   handle: "@pvt.rehux__",
-  avatarUrl: "photos/face-cut.jpg", // Cropped face portrait (swap anytime)
+  avatarUrl: "photos/avatar.jpg", // 3D Star Zone avatar
   avatarEmoji: "😎",
   tagline: "6th Grade Legend • Photo Collector • Arcade Champ 🎮📸",
   birthdayISO: "2026-12-10T00:00:00",
@@ -18,16 +18,16 @@ const CONFIG = {
   stories: [
     { id: "trips", label: "Drip", emoji: "🕶️", gradient: "linear-gradient(135deg, #2563eb, #06b6d4)", image: "photos/selfie.jpg", caption: "City lights & main-character selfie vibes!" },
     { id: "gaming", label: "Gaming", emoji: "🎮", gradient: "linear-gradient(135deg, #7c3aed, #ec4899)", image: "photos/gaming.jpg", caption: "Late-night victory royales & #1 high scores." },
-    { id: "squad", label: "Profile", emoji: "⚡", gradient: "linear-gradient(135deg, #f59e0b, #ef4444)", image: "photos/face-cut.jpg", caption: "Official @pvt.rehux__ Star Zone look!" },
+    { id: "squad", label: "Profile", emoji: "⚡", gradient: "linear-gradient(135deg, #f59e0b, #ef4444)", image: "photos/avatar.jpg", caption: "Official @pvt.rehux__ Star Zone avatar!" },
     { id: "bday", label: "Dec 10", emoji: "🎂", gradient: "linear-gradient(135deg, #10b981, #3b82f6)", image: "photos/birthday.jpg", caption: "Level 12 unlocked on December 10!" }
   ],
   photos: [
     { id: "p1", title: "Main Character Energy", emoji: "📸", gradient: "linear-gradient(135deg, #ff4d8d, #7c3aed)", image: "photos/selfie.jpg", caption: "Neon city selfie mode ON.", likes: 42 },
     { id: "p2", title: "Arcade Champion", emoji: "🕹️", gradient: "linear-gradient(135deg, #8b5cf6, #06b6d4)", image: "photos/gaming.jpg", caption: "Victory streak unlocked! Try beating my score.", likes: 55 },
     { id: "p3", title: "Level 12 Incoming", emoji: "👑", gradient: "linear-gradient(135deg, #ec4899, #f59e0b)", image: "photos/birthday.jpg", caption: "Birthday mode activated for Dec 10!", likes: 64 },
-    { id: "p4", title: "3D Gamer Avatar", emoji: "😎", gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)", image: "photos/avatar.jpg", caption: "Verified @pvt.rehux__ avatar drop.", likes: 49 },
-    { id: "p5", title: "Add Squad Pic", emoji: "🤙", gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)", image: "", caption: "Swap in a real squad photo here!", likes: 38 },
-    { id: "p6", title: "Add Trip Pic", emoji: "✈️", gradient: "linear-gradient(135deg, #f97316, #eab308)", image: "", caption: "Swap in a favourite family trip photo here!", likes: 29 }
+    { id: "p4", title: "Official Star Avatar", emoji: "😎", gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)", image: "photos/avatar.jpg", caption: "Verified @pvt.rehux__ avatar drop.", likes: 49 },
+    { id: "p5", title: "Street Vibes", emoji: "🤙", gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)", image: "photos/squad.jpg", caption: "Neon street mode activated!", likes: 58 },
+    { id: "p6", title: "Skyline Trip", emoji: "✈️", gradient: "linear-gradient(135deg, #f97316, #eab308)", image: "photos/trip.jpg", caption: "Sunset adventure over the neon skyline.", likes: 51 }
   ],
   starterLeaderboards: {
     catcher: [
