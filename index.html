@@ -53,6 +53,7 @@
       </div>
       <div class="topbar-actions">
         <button id="sound-toggle" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound">🔊</button>
+        <button id="install-app-btn" class="chip-btn install-btn" title="Install Rehan HQ App">📲 Install</button>
         <button id="bday-drop-btn" class="chip-btn" title="Dec 10 Birthday Surprise">🎁 Dec 10 Drop</button>
       </div>
     </div>
@@ -220,6 +221,21 @@
         <span>UNLOCKED:</span> <strong>👑 Level 12 Mythic Card + 100% XP!</strong>
       </div>
       <button id="claim-surprise-btn" class="btn btn-primary">🎁 Claim Level 12 Power-Up</button>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal (Fallback for iPhone / Safari or Desktop) -->
+  <div id="install-modal" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="surprise-card install-card">
+      <button id="install-close" class="lightbox-close" aria-label="Close">✕</button>
+      <img src="icons/icon-192.png" alt="Rehan HQ App Icon" class="install-icon-preview" />
+      <h2>Install Rehan HQ App 📲</h2>
+      <p class="muted">Save this app on your phone home screen with its Level 12 icon!</p>
+      <div class="install-steps">
+        <div><strong>🤖 Android (Chrome):</strong> Tap <b>⋮</b> (top right) → <b>Add to Home screen</b> → <b>Install</b></div>
+        <div><strong>🍎 iPhone (Safari):</strong> Tap <b>Share (↑)</b> (bottom) → <b>Add to Home Screen</b></div>
+      </div>
+      <button id="install-ok-btn" class="btn btn-primary">Got It!</button>
     </div>
   </div>
 

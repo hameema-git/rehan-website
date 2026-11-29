@@ -307,7 +307,7 @@ function initNavigation() {
 
   document.getElementById("wa-share-btn").addEventListener("click", () => {
     const cleanUrl = `${window.location.origin}${window.location.pathname}`;
-    const msg = `⚡ *${CONFIG.name}'s Official Star HQ is LIVE!* 🎮👑\n\n🏎️ Race in *Neon Turbo*\n🚀 Blast waves in *Star Blaster*\n⚡ Beat my *#1 High Score*\n🎁 Secret Dec 10 Birthday Drop inside!\n\nTap to play now 👇\n${cleanUrl}`;
+    const msg = `🔥⚡ *P M REHAN's LEVEL 12 STAR HQ IS LIVE!* ⚡🔥\n\n🎮 *3 EPIC ARCADE GAMES:*\n🏎️ *Neon Turbo* (Speed Racing)\n🚀 *Star Blaster* (Space Shooter)\n⭐ *Star Catcher* (Reflex Challenge)\n\n🃏 *Collectible 3D Avatar Vault*\n📣 *Drop a Birthday Shoutout*\n🎁 *SECRET DEC 10 BIRTHDAY DROP* inside! 🎂👑\n\n💥 Can YOU beat my *#1 High Score*? Play now 👇\n${cleanUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
@@ -1187,6 +1187,54 @@ function initWishes() {
 }
 
 // ============================================================
+// PWA INSTALL BUTTON & SERVICE WORKER
+// ============================================================
+function initInstallApp() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("install-app-btn");
+  const installModal = document.getElementById("install-modal");
+
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+    installBtn.classList.add("hidden");
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    installBtn.classList.add("hidden");
+    showToast("Rehan HQ App installed! 📲🎉");
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    } else {
+      installModal.classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("install-close").addEventListener("click", () => {
+    installModal.classList.add("hidden");
+  });
+  document.getElementById("install-ok-btn").addEventListener("click", () => {
+    installModal.classList.add("hidden");
+  });
+  installModal.addEventListener("click", (e) => {
+    if (e.target === installModal) installModal.classList.add("hidden");
+  });
+}
+
+// ============================================================
 // BOOTSTRAP
 // ============================================================
 initProfile();
@@ -1196,3 +1244,4 @@ initNavigation();
 initLockOverlay();
 initGame();
 initWishes();
+initInstallApp();
