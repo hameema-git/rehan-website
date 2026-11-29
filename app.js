@@ -26,7 +26,7 @@ const CONFIG = {
     { id: "p2", title: "Arcade Champion", emoji: "🕹️", gradient: "linear-gradient(135deg, #8b5cf6, #06b6d4)", image: "photos/gaming.jpg", caption: "Victory streak unlocked! Try beating my score.", likes: 55 },
     { id: "p3", title: "Level 12 Incoming", emoji: "👑", gradient: "linear-gradient(135deg, #ec4899, #f59e0b)", image: "photos/birthday.jpg", caption: "Birthday mode activated for Dec 10!", likes: 64 },
     { id: "p4", title: "3D Gamer Avatar", emoji: "😎", gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)", image: "photos/avatar.jpg", caption: "Verified @pvt.rehux__ avatar drop.", likes: 49 },
-    { id: "p5", title: "Night Drip", emoji: "🚗", gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)", image: "photos/drip.jpg", caption: "Fit check on point!", likes: 71 },
+    { id: "p5", title: "Add Squad Pic", emoji: "🤙", gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)", image: "", caption: "Swap in a real squad photo here!", likes: 38 },
     { id: "p6", title: "Add Trip Pic", emoji: "✈️", gradient: "linear-gradient(135deg, #f97316, #eab308)", image: "", caption: "Swap in a favourite family trip photo here!", likes: 29 }
   ],
   starterLeaderboards: {
