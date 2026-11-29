@@ -8,7 +8,18 @@ const CONFIG = {
   avatarEmoji: "😎",
   tagline: "6th Grade Champ • 3-Game Arcade Boss • Dec 10 Birthday Star",
   birthdayISO: "2026-12-10T00:00:00",
-  enableBirthdayLock: false, // Set to true before Dec 10 if you want it locked until midnight
+  enableBirthdayLock: false, // Set to true only if you want the whole site locked before Dec 10
+  birthdaySurpriseMessage: "Happy 12th Birthday, P M Rehan! You officially leveled up to LVL 12 today — keep shining, gaming, and leading the squad!",
+  birthdayMythicCard: {
+    id: "p7_mythic",
+    rarity: "MYTHIC",
+    featured: true,
+    title: "Level 12 Mythic Crown",
+    emoji: "👑",
+    image: "photos/birthday.jpg",
+    caption: "Secret Dec 10 Birthday Drop unlocked! Official Level 12 Champion card.",
+    likes: 120
+  },
   powerStats: [
     { label: "🎮 Arcade Rank", value: "#1 Champ" },
     { label: "⚡ Speed", value: "99 MAX" },
@@ -55,7 +66,8 @@ const CONFIG = {
 const STORAGE_KEYS = {
   leaderboards: "rehan_star_hq_leaderboards_v3",
   wishes: "rehan_star_hq_wishes_v2",
-  likes: "rehan_star_hq_likes_v2"
+  likes: "rehan_star_hq_likes_v2",
+  surpriseSeen: "rehan_star_hq_surprise_seen_v1"
 };
 
 let soundEnabled = true;
@@ -157,7 +169,20 @@ function getLikes(item) {
   return typeof savedLikes[item.id] === "number" ? savedLikes[item.id] : item.likes;
 }
 
+function isBirthdayUnlocked() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("bday") === "1") return true;
+  return Date.now() >= new Date(CONFIG.birthdayISO).getTime();
+}
+
+function getVisibleCards() {
+  return isBirthdayUnlocked()
+    ? [CONFIG.birthdayMythicCard, ...CONFIG.photos]
+    : CONFIG.photos;
+}
+
 function rarityClass(rarity) {
+  if (rarity === "MYTHIC") return "rarity-pill is-mythic";
   if (rarity === "LEGENDARY") return "rarity-pill is-legendary";
   if (rarity === "EPIC") return "rarity-pill is-epic";
   return "rarity-pill";
@@ -166,8 +191,10 @@ function rarityClass(rarity) {
 function renderCards() {
   const grid = document.getElementById("bento-grid");
   grid.innerHTML = "";
+  const cards = getVisibleCards();
+  document.getElementById("vault-count").textContent = `${cards.length} Cards Unlocked`;
 
-  CONFIG.photos.forEach((card) => {
+  cards.forEach((card) => {
     const btn = document.createElement("button");
     btn.className = `bento-card${card.featured ? " is-featured" : ""}`;
     btn.type = "button";
@@ -294,8 +321,84 @@ function initNavigation() {
 }
 
 // ============================================================
-// COUNTDOWN LOCK (DEC 10)
+// DEC 10 BIRTHDAY COUNTDOWN + AUTOMATIC SURPRISE DROP
 // ============================================================
+function launchConfetti() {
+  const c = document.getElementById("confetti-canvas");
+  const cctx = c.getContext("2d");
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+  c.classList.remove("hidden");
+
+  const colors = ["#00f0ff", "#a3e635", "#facc15", "#ff4d8d", "#ffffff"];
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * c.width,
+    y: -20 - Math.random() * c.height * 0.4,
+    w: 6 + Math.random() * 6,
+    h: 10 + Math.random() * 8,
+    vx: (Math.random() - 0.5) * 3.5,
+    vy: 2.8 + Math.random() * 4,
+    rot: Math.random() * Math.PI,
+    vr: (Math.random() - 0.5) * 0.16,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  let frames = 0;
+  function tick() {
+    cctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      cctx.save();
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.fillStyle = p.color;
+      cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cctx.restore();
+    });
+    frames += 1;
+    if (frames < 170) {
+      requestAnimationFrame(tick);
+    } else {
+      cctx.clearRect(0, 0, c.width, c.height);
+      c.classList.add("hidden");
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function playBirthdayFanfare() {
+  [523, 659, 784, 1046].forEach((freq, i) => {
+    setTimeout(() => playTone(freq, 0.14, "triangle"), i * 110);
+  });
+}
+
+function openBirthdaySurprise() {
+  document.getElementById("surprise-title").textContent = `HAPPY 12TH BIRTHDAY, ${CONFIG.name.toUpperCase()}! 👑`;
+  document.getElementById("surprise-message").textContent = CONFIG.birthdaySurpriseMessage;
+  document.getElementById("surprise-modal").classList.remove("hidden");
+  launchConfetti();
+  playBirthdayFanfare();
+}
+
+function applyUnlockedBirthdayUI() {
+  document.getElementById("level-tag").textContent = "LVL 12 👑";
+  document.getElementById("hq-badge").textContent = "🎂 BIRTHDAY STAR";
+  document.getElementById("xp-title").textContent = "LEVEL 12 UNLOCKED!";
+  document.getElementById("xp-percent").textContent = "100%";
+  document.getElementById("xp-fill").style.width = "100%";
+
+  const dropBtn = document.getElementById("bday-drop-btn");
+  dropBtn.textContent = "🎂 Open Gift!";
+  dropBtn.classList.add("is-unlocked");
+
+  const bar = document.getElementById("bday-teaser-bar");
+  bar.classList.add("is-unlocked");
+  document.getElementById("bday-teaser-text").textContent = `👑 LEVEL 12 UNLOCKED • Happy Birthday ${CONFIG.name}!`;
+  document.getElementById("bday-mini-cd").textContent = "OPEN 🎁";
+}
+
 function updateCountdown() {
   const target = new Date(CONFIG.birthdayISO).getTime();
   const diff = Math.max(0, target - Date.now());
@@ -309,26 +412,80 @@ function updateCountdown() {
   document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
   document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
 
+  if (!isBirthdayUnlocked()) {
+    const shortTimer = `${days}d ${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m`;
+    document.getElementById("bday-drop-btn").textContent = `🎁 ${days}d ${String(hours).padStart(2, "0")}h`;
+    document.getElementById("bday-mini-cd").textContent = shortTimer;
+  }
+
   return diff === 0;
 }
 
 function initLockOverlay() {
   const overlay = document.getElementById("lock-overlay");
-  const isUnlockedByDate = updateCountdown();
+  const isUnlocked = isBirthdayUnlocked();
 
-  if (CONFIG.enableBirthdayLock && !isUnlockedByDate) {
+  updateCountdown();
+  if (CONFIG.enableBirthdayLock && !isUnlocked) {
     overlay.classList.remove("hidden");
   }
 
-  setInterval(updateCountdown, 1000);
+  const dropBtn = document.getElementById("bday-drop-btn");
+  const teaserBar = document.getElementById("bday-teaser-bar");
+  const surpriseModal = document.getElementById("surprise-modal");
 
-  document.getElementById("lock-preview-btn").addEventListener("click", () => {
-    overlay.classList.remove("hidden");
+  const handleDropTrigger = () => {
+    if (isBirthdayUnlocked()) {
+      openBirthdaySurprise();
+    } else {
+      playTone(480, 0.08);
+      showToast("🤫 Secret Level 12 Birthday Drop unlocks Dec 10 at midnight!");
+    }
+  };
+
+  dropBtn.addEventListener("click", handleDropTrigger);
+  teaserBar.addEventListener("click", handleDropTrigger);
+
+  document.getElementById("surprise-close").addEventListener("click", () => {
+    surpriseModal.classList.add("hidden");
   });
+  document.getElementById("claim-surprise-btn").addEventListener("click", () => {
+    surpriseModal.classList.add("hidden");
+    renderCards();
+    switchTab("cards");
+    launchConfetti();
+    playBirthdayFanfare();
+    showToast("👑 Level 12 Mythic Card added to your Vault!");
+  });
+
   document.getElementById("unlock-preview-btn").addEventListener("click", () => {
     overlay.classList.add("hidden");
     playTone(680, 0.09, "triangle");
   });
+
+  let surpriseAutoShown = false;
+  if (isUnlocked) {
+    applyUnlockedBirthdayUI();
+    renderCards();
+    const forcePreview = new URLSearchParams(window.location.search).get("bday") === "1";
+    const alreadySeen = loadJSON(STORAGE_KEYS.surpriseSeen, false);
+    if (forcePreview || !alreadySeen) {
+      surpriseAutoShown = true;
+      if (!forcePreview) saveJSON(STORAGE_KEYS.surpriseSeen, true);
+      setTimeout(openBirthdaySurprise, 450);
+    }
+  }
+
+  setInterval(() => {
+    const reachedZero = updateCountdown();
+    if ((reachedZero || isBirthdayUnlocked()) && !surpriseAutoShown) {
+      surpriseAutoShown = true;
+      applyUnlockedBirthdayUI();
+      renderCards();
+      saveJSON(STORAGE_KEYS.surpriseSeen, true);
+      openBirthdaySurprise();
+    }
+  }, 1000);
 }
 
 // ============================================================

@@ -32,7 +32,7 @@
       </div>
       <div class="topbar-actions">
         <button id="sound-toggle" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound">🔊</button>
-        <button id="lock-preview-btn" class="chip-btn" title="Preview Dec 10 countdown">🔒 Dec 10</button>
+        <button id="bday-drop-btn" class="chip-btn" title="Dec 10 Birthday Surprise">🎁 Dec 10 Drop</button>
       </div>
     </div>
   </header>
@@ -43,24 +43,30 @@
       <div class="hero-banner">
         <div class="avatar-shield">
           <div class="avatar-inner" id="avatar-display"></div>
-          <span class="level-tag">LVL 12</span>
+          <span class="level-tag" id="level-tag">LVL 11 → 12</span>
         </div>
 
         <div class="hero-identity">
           <div class="name-row">
             <h1 id="profile-name">P M Rehan</h1>
-            <span class="hq-badge">★ MVP</span>
+            <span class="hq-badge" id="hq-badge">★ MVP</span>
           </div>
           <p id="profile-tagline" class="hero-tagline">6th Grade Champ • 3-Game Arcade Boss • Dec 10</p>
 
           <div class="xp-wrap" aria-label="Level 12 progress">
             <div class="xp-label">
-              <span>XP TO LEVEL 12</span>
+              <span id="xp-title">XP TO LEVEL 12</span>
               <span id="xp-percent">94%</span>
             </div>
-            <div class="xp-bar"><div class="xp-fill" style="width: 94%"></div></div>
+            <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width: 94%"></div></div>
           </div>
         </div>
+      </div>
+
+      <!-- Birthday Mystery Drop / Unlocked Banner -->
+      <div id="bday-teaser-bar" class="bday-teaser-bar">
+        <span id="bday-teaser-text">🎁 Mystery Birthday Drop unlocks Dec 10!</span>
+        <strong id="bday-mini-cd">10d 00h</strong>
       </div>
 
       <!-- Bento Stat Tiles -->
@@ -177,6 +183,26 @@
       </div>
     </div>
   </div>
+
+  <!-- Birthday Surprise Modal (Auto-unlocks Dec 10 or ?bday=1) -->
+  <div id="surprise-modal" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="surprise-card">
+      <button id="surprise-close" class="lightbox-close" aria-label="Close">✕</button>
+      <div class="surprise-badge">🎂 DEC 10 BIRTHDAY DROP</div>
+      <div class="surprise-avatar">
+        <img src="photos/birthday.jpg" alt="Level 12 Birthday Avatar" />
+      </div>
+      <h2 id="surprise-title">HAPPY 12TH BIRTHDAY, P M REHAN! 👑</h2>
+      <p id="surprise-message"></p>
+      <div class="surprise-reward">
+        <span>UNLOCKED:</span> <strong>👑 Level 12 Mythic Card + 100% XP!</strong>
+      </div>
+      <button id="claim-surprise-btn" class="btn btn-primary">🎁 Claim Level 12 Power-Up</button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas hidden"></canvas>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status"></div>
