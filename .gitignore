@@ -1,0 +1,15 @@
+# Vercel local metadata
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
