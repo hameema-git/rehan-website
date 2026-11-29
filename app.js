@@ -1,57 +1,51 @@
 // ============================================================
-// EASY CUSTOMIZATION CONFIG - Edit these details for your nephew!
+// EASY CUSTOMIZATION CONFIG - Edit these details for P M Rehan!
 // ============================================================
 const CONFIG = {
-  name: "Rehux",
-  handle: "@pvt.rehux__",
-  avatarUrl: "photos/avatar.jpg", // 3D Star Zone avatar
+  name: "P M Rehan",
+  handle: "REHAN • STAR HQ",
+  avatarUrl: "photos/avatar.jpg", // 3D Star HQ avatar
   avatarEmoji: "😎",
-  tagline: "6th Grade Legend • Photo Collector • Arcade Champ 🎮📸",
+  tagline: "6th Grade Champ • 3-Game Arcade Boss • Dec 10 Birthday Star",
   birthdayISO: "2026-12-10T00:00:00",
   enableBirthdayLock: false, // Set to true before Dec 10 if you want it locked until midnight
   powerStats: [
-    "⚡ Speed: 99",
-    "📸 Camera: MAX",
-    "🎮 Gaming: 100",
-    "🍕 Snack Power: ∞"
-  ],
-  stories: [
-    { id: "trips", label: "Drip", emoji: "🕶️", gradient: "linear-gradient(135deg, #2563eb, #06b6d4)", image: "photos/selfie.jpg", caption: "City lights & main-character selfie vibes!" },
-    { id: "gaming", label: "Gaming", emoji: "🎮", gradient: "linear-gradient(135deg, #7c3aed, #ec4899)", image: "photos/gaming.jpg", caption: "Late-night victory royales & #1 high scores." },
-    { id: "squad", label: "Profile", emoji: "⚡", gradient: "linear-gradient(135deg, #f59e0b, #ef4444)", image: "photos/avatar.jpg", caption: "Official @pvt.rehux__ Star Zone avatar!" },
-    { id: "bday", label: "Dec 10", emoji: "🎂", gradient: "linear-gradient(135deg, #10b981, #3b82f6)", image: "photos/birthday.jpg", caption: "Level 12 unlocked on December 10!" }
+    { label: "🎮 Arcade Rank", value: "#1 Champ" },
+    { label: "⚡ Speed", value: "99 MAX" },
+    { label: "🕹️ Mini-Games", value: "3 Modes" },
+    { label: "🎂 Level Up", value: "Dec 10" }
   ],
   photos: [
-    { id: "p1", title: "Main Character Energy", emoji: "📸", gradient: "linear-gradient(135deg, #ff4d8d, #7c3aed)", image: "photos/selfie.jpg", caption: "Neon city selfie mode ON.", likes: 42 },
-    { id: "p2", title: "Arcade Champion", emoji: "🕹️", gradient: "linear-gradient(135deg, #8b5cf6, #06b6d4)", image: "photos/gaming.jpg", caption: "Victory streak unlocked! Try beating my score.", likes: 55 },
-    { id: "p3", title: "Level 12 Incoming", emoji: "👑", gradient: "linear-gradient(135deg, #ec4899, #f59e0b)", image: "photos/birthday.jpg", caption: "Birthday mode activated for Dec 10!", likes: 64 },
-    { id: "p4", title: "Official Star Avatar", emoji: "😎", gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)", image: "photos/avatar.jpg", caption: "Verified @pvt.rehux__ avatar drop.", likes: 49 },
-    { id: "p5", title: "Street Vibes", emoji: "🤙", gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)", image: "photos/squad.jpg", caption: "Neon street mode activated!", likes: 58 },
-    { id: "p6", title: "Skyline Trip", emoji: "✈️", gradient: "linear-gradient(135deg, #f97316, #eab308)", image: "photos/trip.jpg", caption: "Sunset adventure over the neon skyline.", likes: 51 }
+    { id: "p1", rarity: "LEGENDARY", featured: true, title: "Arcade Champion", emoji: "🕹️", image: "photos/gaming.jpg", caption: "Victory streak unlocked! Beat P M Rehan's score in the 3-Game Arcade.", likes: 64 },
+    { id: "p2", rarity: "EPIC", title: "Neon City Drip", emoji: "📸", image: "photos/selfie.jpg", caption: "Main-character vibes under the city lights.", likes: 48 },
+    { id: "p3", rarity: "LEGENDARY", title: "Level 12 Drop", emoji: "👑", image: "photos/birthday.jpg", caption: "Level 12 birthday crown mode activated for Dec 10!", likes: 72 },
+    { id: "p4", rarity: "RARE", title: "Player #01 Avatar", emoji: "😎", image: "photos/avatar.jpg", caption: "Official P M Rehan Star HQ profile card.", likes: 49 },
+    { id: "p5", rarity: "EPIC", title: "Street Vibes", emoji: "🤙", image: "photos/squad.jpg", caption: "Neon street mode activated!", likes: 58 },
+    { id: "p6", rarity: "RARE", title: "Skyline Adventure", emoji: "✈️", image: "photos/trip.jpg", caption: "Sunset lookout over the futuristic skyline.", likes: 51 }
   ],
   starterLeaderboards: {
     catcher: [
-      { name: "Rehux", score: 180, isStar: true },
+      { name: "P M Rehan", score: 180, isStar: true },
       { name: "Aarav", score: 130 },
       { name: "Zayn", score: 110 },
       { name: "Kabir", score: 85 }
     ],
     racing: [
-      { name: "Rehux", score: 320, isStar: true },
+      { name: "P M Rehan", score: 320, isStar: true },
       { name: "Aarav", score: 250 },
       { name: "Kabir", score: 190 },
       { name: "Zayn", score: 140 }
     ],
     shooter: [
-      { name: "Rehux", score: 350, isStar: true },
+      { name: "P M Rehan", score: 350, isStar: true },
       { name: "Zayn", score: 270 },
       { name: "Aarav", score: 210 },
       { name: "Kabir", score: 150 }
     ]
   },
   starterWishes: [
-    { author: "Uncle", emoji: "⚡", text: "Happy 12th Birthday! Built this Star Zone just for you — show your squad!" },
-    { author: "Family", emoji: "🎂", text: "Level 12 unlocked! Keep shining and smiling!" }
+    { author: "Uncle", emoji: "⚡", text: "Happy 12th Birthday P M Rehan! Built this Star HQ just for you — challenge your friends!" },
+    { author: "Family", emoji: "🎂", text: "Level 12 unlocked on Dec 10! Keep shining and winning!" }
   ]
 };
 
@@ -59,9 +53,9 @@ const CONFIG = {
 // STATE & STORAGE HELPERS
 // ============================================================
 const STORAGE_KEYS = {
-  leaderboards: "rehux_star_leaderboards_v2",
-  wishes: "rehux_star_wishes_v1",
-  likes: "rehux_star_likes_v1"
+  leaderboards: "rehan_star_hq_leaderboards_v3",
+  wishes: "rehan_star_hq_wishes_v2",
+  likes: "rehan_star_hq_likes_v2"
 };
 
 let soundEnabled = true;
@@ -121,15 +115,15 @@ function showToast(msg) {
 }
 
 // ============================================================
-// PROFILE, STORIES & PHOTO GRID
+// PLAYER HERO & BENTO COLLECTIBLE CARDS
 // ============================================================
 function initProfile() {
-  document.title = `${CONFIG.name} Star Zone ★ Official Page`;
+  document.title = `${CONFIG.name} • Level 12 Star HQ`;
   document.getElementById("nav-handle").textContent = CONFIG.handle;
   document.getElementById("profile-name").textContent = CONFIG.name;
   document.getElementById("profile-tagline").textContent = CONFIG.tagline;
   document.getElementById("wish-target-name").textContent = CONFIG.name;
-  document.getElementById("stat-posts").textContent = CONFIG.photos.length;
+  document.getElementById("vault-count").textContent = `${CONFIG.photos.length} Cards Unlocked`;
   document.getElementById("game-overlay-title").textContent = `Can you beat ${CONFIG.name}?`;
 
   const avatarEl = document.getElementById("avatar-display");
@@ -143,51 +137,19 @@ function initProfile() {
   }
 
   const statsEl = document.getElementById("power-stats");
-  CONFIG.powerStats.forEach((label) => {
-    const pill = document.createElement("span");
-    pill.className = "power-pill";
-    pill.textContent = label;
-    statsEl.appendChild(pill);
-  });
-}
+  statsEl.innerHTML = "";
+  CONFIG.powerStats.forEach((stat) => {
+    const tile = document.createElement("div");
+    tile.className = "bento-stat-tile";
 
-function renderStories() {
-  const row = document.getElementById("stories-row");
-  row.innerHTML = "";
-  CONFIG.stories.forEach((story) => {
-    const btn = document.createElement("button");
-    btn.className = "story-btn";
-    btn.type = "button";
+    const lbl = document.createElement("span");
+    lbl.textContent = stat.label;
 
-    const ring = document.createElement("div");
-    ring.className = "story-circle";
+    const val = document.createElement("strong");
+    val.textContent = stat.value;
 
-    const inner = document.createElement("div");
-    inner.className = "story-circle-inner";
-    if (story.image) {
-      const img = document.createElement("img");
-      img.src = story.image;
-      img.alt = story.label;
-      inner.appendChild(img);
-    } else {
-      inner.textContent = story.emoji;
-    }
-
-    const label = document.createElement("span");
-    label.textContent = story.label;
-
-    ring.appendChild(inner);
-    btn.append(ring, label);
-    btn.addEventListener("click", () => openLightbox({
-      id: `story_${story.id}`,
-      title: `${story.label} Highlight`,
-      emoji: story.emoji,
-      gradient: story.gradient,
-      image: story.image,
-      caption: story.caption,
-      likes: 25
-    }));
-    row.appendChild(btn);
+    tile.append(lbl, val);
+    statsEl.appendChild(tile);
   });
 }
 
@@ -195,48 +157,53 @@ function getLikes(item) {
   return typeof savedLikes[item.id] === "number" ? savedLikes[item.id] : item.likes;
 }
 
-function renderPhotos() {
-  const grid = document.getElementById("photo-grid");
+function rarityClass(rarity) {
+  if (rarity === "LEGENDARY") return "rarity-pill is-legendary";
+  if (rarity === "EPIC") return "rarity-pill is-epic";
+  return "rarity-pill";
+}
+
+function renderCards() {
+  const grid = document.getElementById("bento-grid");
   grid.innerHTML = "";
-  CONFIG.photos.forEach((photo) => {
-    const tile = document.createElement("button");
-    tile.className = "photo-tile";
-    tile.type = "button";
 
-    if (photo.image) {
-      const img = document.createElement("img");
-      img.src = photo.image;
-      img.alt = photo.title;
-      tile.appendChild(img);
-    } else {
-      const ph = document.createElement("div");
-      ph.className = "photo-placeholder";
-      ph.style.background = photo.gradient;
+  CONFIG.photos.forEach((card) => {
+    const btn = document.createElement("button");
+    btn.className = `bento-card${card.featured ? " is-featured" : ""}`;
+    btn.type = "button";
 
-      const em = document.createElement("span");
-      em.className = "ph-emoji";
-      em.textContent = photo.emoji;
+    const img = document.createElement("img");
+    img.src = card.image;
+    img.alt = card.title;
+    btn.appendChild(img);
 
-      const lb = document.createElement("span");
-      lb.className = "ph-label";
-      lb.textContent = photo.title;
+    const overlay = document.createElement("div");
+    overlay.className = "bento-card-overlay";
 
-      ph.append(em, lb);
-      tile.appendChild(ph);
-    }
+    const meta = document.createElement("div");
+    const rarity = document.createElement("span");
+    rarity.className = rarityClass(card.rarity);
+    rarity.textContent = card.rarity || "RARE";
 
-    const badge = document.createElement("span");
-    badge.className = "photo-like-badge";
-    badge.textContent = `❤️ ${getLikes(photo)}`;
-    tile.appendChild(badge);
+    const title = document.createElement("span");
+    title.className = "card-title-text";
+    title.textContent = card.title;
 
-    tile.addEventListener("click", () => openLightbox(photo));
-    grid.appendChild(tile);
+    meta.append(rarity, title);
+
+    const hype = document.createElement("span");
+    hype.className = "card-hype-badge";
+    hype.textContent = `⚡ ${getLikes(card)}`;
+
+    overlay.append(meta, hype);
+    btn.appendChild(overlay);
+    btn.addEventListener("click", () => openLightbox(card));
+    grid.appendChild(btn);
   });
 }
 
 // ============================================================
-// LIGHTBOX MODAL
+// COLLECTIBLE CARD SHOWCASE MODAL
 // ============================================================
 let activeLightboxItem = null;
 
@@ -244,26 +211,15 @@ function openLightbox(item) {
   activeLightboxItem = item;
   const media = document.getElementById("lightbox-media");
   media.innerHTML = "";
-  media.style.background = item.gradient || "#1c2238";
 
-  if (item.image) {
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.title;
-    media.appendChild(img);
-  } else {
-    const wrap = document.createElement("div");
-    wrap.className = "photo-placeholder";
-    const em = document.createElement("span");
-    em.style.fontSize = "4rem";
-    em.textContent = item.emoji || "★";
-    const lb = document.createElement("span");
-    lb.style.fontSize = "1rem";
-    lb.style.fontWeight = "700";
-    lb.textContent = item.title;
-    wrap.append(em, lb);
-    media.appendChild(wrap);
-  }
+  const img = document.createElement("img");
+  img.src = item.image;
+  img.alt = item.title;
+  media.appendChild(img);
+
+  const rarityEl = document.getElementById("lightbox-rarity");
+  rarityEl.className = rarityClass(item.rarity);
+  rarityEl.textContent = item.rarity || "RARE";
 
   document.getElementById("lightbox-title").textContent = item.title;
   document.getElementById("lightbox-caption").textContent = item.caption;
@@ -286,7 +242,7 @@ function initLightbox() {
     savedLikes[activeLightboxItem.id] = next;
     saveJSON(STORAGE_KEYS.likes, savedLikes);
     document.getElementById("lightbox-likes").textContent = next;
-    renderPhotos();
+    renderCards();
     playTone(760, 0.08, "triangle");
   });
 }
@@ -1071,8 +1027,7 @@ function initWishes() {
 // BOOTSTRAP
 // ============================================================
 initProfile();
-renderStories();
-renderPhotos();
+renderCards();
 initLightbox();
 initNavigation();
 initLockOverlay();

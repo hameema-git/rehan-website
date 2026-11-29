@@ -3,104 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rehux Star Zone ★ Official Page</title>
+  <title>P M Rehan • Level 12 Star HQ</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Birthday Countdown Lock Overlay (hidden by default unless enabled in CONFIG or previewed) -->
+  <!-- Birthday Countdown Lock Overlay -->
   <div id="lock-overlay" class="lock-overlay hidden" aria-hidden="true">
     <div class="lock-card">
-      <div class="lock-badge">🔒 VIP BIRTHDAY DROP</div>
-      <h1 id="lock-title">Something Big Unlocks Dec 10</h1>
-      <p id="lock-subtitle">Rehux's Level 12 Star Zone is charging up...</p>
+      <div class="lock-badge">🔒 LEVEL 12 MISSION LOCKED</div>
+      <h1 id="lock-title">P M Rehan's Star HQ Unlocks Dec 10</h1>
+      <p id="lock-subtitle">Charging arcade servers &amp; trophy vault...</p>
       <div class="countdown-grid" id="countdown-grid">
         <div class="cd-box"><span id="cd-days">00</span><small>Days</small></div>
         <div class="cd-box"><span id="cd-hours">00</span><small>Hours</small></div>
         <div class="cd-box"><span id="cd-mins">00</span><small>Mins</small></div>
         <div class="cd-box"><span id="cd-secs">00</span><small>Secs</small></div>
       </div>
-      <button id="unlock-preview-btn" class="btn btn-primary">Preview Site Now</button>
+      <button id="unlock-preview-btn" class="btn btn-primary">Preview HQ Now</button>
     </div>
   </div>
 
-  <!-- Top App Bar -->
+  <!-- Top Arcade Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-star">★</span>
-        <span id="nav-handle">@pvt.rehux__</span>
-        <span class="verified-pill" title="Verified Star">✔</span>
+        <span class="brand-bolt">⚡</span>
+        <span id="nav-handle">REHAN • STAR HQ</span>
       </div>
       <div class="topbar-actions">
         <button id="sound-toggle" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound">🔊</button>
-        <button id="lock-preview-btn" class="chip-btn" title="Preview the Dec 10 countdown screen">🔒 Dec 10 Lock</button>
+        <button id="lock-preview-btn" class="chip-btn" title="Preview Dec 10 countdown">🔒 Dec 10</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Profile Hero (Instagram + Gamer Card) -->
-    <section class="profile-card">
-      <div class="profile-top">
-        <div class="avatar-ring">
-          <div class="avatar-inner" id="avatar-display">
-            <!-- Populated by JS: uses real image if set, otherwise stylish badge -->
-          </div>
+    <!-- Esports / Player Hero Card -->
+    <section class="hero-card">
+      <div class="hero-banner">
+        <div class="avatar-shield">
+          <div class="avatar-inner" id="avatar-display"></div>
           <span class="level-tag">LVL 12</span>
         </div>
 
-        <div class="profile-stats">
-          <div class="stat-item">
-            <strong id="stat-posts">6</strong>
-            <span>Moments</span>
+        <div class="hero-identity">
+          <div class="name-row">
+            <h1 id="profile-name">P M Rehan</h1>
+            <span class="hq-badge">★ MVP</span>
           </div>
-          <div class="stat-item">
-            <strong id="stat-followers">12K</strong>
-            <span>Squad Vibes</span>
-          </div>
-          <div class="stat-item">
-            <strong id="stat-rank">#1</strong>
-            <span>Champion</span>
+          <p id="profile-tagline" class="hero-tagline">6th Grade Champ • 3-Game Arcade Boss • Dec 10</p>
+
+          <div class="xp-wrap" aria-label="Level 12 progress">
+            <div class="xp-label">
+              <span>XP TO LEVEL 12</span>
+              <span id="xp-percent">94%</span>
+            </div>
+            <div class="xp-bar"><div class="xp-fill" style="width: 94%"></div></div>
           </div>
         </div>
       </div>
 
-      <div class="profile-bio">
-        <div class="name-row">
-          <h1 id="profile-name">Rehux</h1>
-          <span class="verified-pill" title="Verified Birthday Star">✔</span>
-          <span class="bday-tag">🎂 Dec 10</span>
-        </div>
-        <p id="profile-tagline">6th Grade Legend • Photo Collector • Arcade Champ 🎮📸</p>
+      <!-- Bento Stat Tiles -->
+      <div class="bento-stats" id="power-stats"></div>
 
-        <!-- Gamer Stat Pills -->
-        <div class="power-stats" id="power-stats"></div>
-      </div>
-
-      <div class="profile-actions">
-        <button class="btn btn-primary" data-jump-tab="game">🎮 Challenge My Score</button>
-        <button class="btn btn-secondary" id="copy-link-btn">🔗 Share Page</button>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-jump-tab="game">🕹️ Launch 3-Game Arcade</button>
+        <button class="btn btn-secondary" id="copy-link-btn">🔗 Share HQ Link</button>
       </div>
     </section>
 
-    <!-- Story Highlights -->
-    <section class="stories-section" aria-label="Story Highlights">
-      <div class="stories-row" id="stories-row"></div>
-    </section>
-
-    <!-- Navigation Tabs -->
+    <!-- Hub Navigation -->
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="feed">📸 Feed</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="game">🎮 Star Game</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wall">🎉 Wishes Wall</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cards">🃏 Star Cards</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="game">🕹️ Arcade</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wall">📣 Shoutouts</button>
     </nav>
 
-    <!-- TAB 1: Photo Grid -->
-    <section id="tab-feed" class="tab-panel active">
-      <div class="photo-grid" id="photo-grid"></div>
+    <!-- TAB 1: Bento Collectible Cards Showcase -->
+    <section id="tab-cards" class="tab-panel active">
+      <div class="section-intro">
+        <h2>🏆 Collectible Avatar Vault</h2>
+        <span class="muted" id="vault-count">6 Cards Unlocked</span>
+      </div>
+      <div class="bento-grid" id="bento-grid"></div>
     </section>
 
-    <!-- TAB 2: Mini-Games + Leaderboard -->
+    <!-- TAB 2: 3-Game Arcade + Leaderboard -->
     <section id="tab-game" class="tab-panel">
       <div class="game-card">
         <div class="game-switcher" role="tablist" aria-label="Choose a mini-game">
@@ -123,8 +111,8 @@
         <div class="arena-wrap">
           <canvas id="game-canvas" width="420" height="360"></canvas>
           <div id="game-overlay" class="game-overlay">
-            <h3 id="game-overlay-title">Can you beat Rehux?</h3>
-            <p id="game-overlay-text">Current #1 Score: <strong id="champ-score-label">180</strong></p>
+            <h3 id="game-overlay-title">Can you beat P M Rehan?</h3>
+            <p id="game-overlay-text">Current #1 Score: 180 pts</p>
             <button id="start-game-btn" class="btn btn-primary">▶ Start Round</button>
           </div>
         </div>
@@ -135,9 +123,8 @@
           <button type="button" id="steer-right-btn" class="btn btn-secondary">Right ▶</button>
         </div>
 
-        <!-- Submit Score Form (shown after game ends) -->
         <form id="score-form" class="score-form hidden">
-          <input id="player-name-input" type="text" maxlength="18" placeholder="Your name for the leaderboard" required />
+          <input id="player-name-input" type="text" maxlength="18" placeholder="Your gamer name" required />
           <button type="submit" class="btn btn-primary">Save Score</button>
         </form>
       </div>
@@ -151,37 +138,40 @@
       </div>
     </section>
 
-    <!-- TAB 3: Birthday Wishes Wall -->
+    <!-- TAB 3: Squad Shoutout Board -->
     <section id="tab-wall" class="tab-panel">
       <form id="wish-form" class="wish-form">
-        <h3>Drop a Birthday Wish for <span id="wish-target-name">Rehux</span> 🎂</h3>
+        <h3>Drop a Birthday Shoutout for <span id="wish-target-name">P M Rehan</span> 🎂</h3>
         <div class="wish-inputs">
           <input id="wish-author" type="text" maxlength="22" placeholder="Your name (e.g. Aarav)" required />
           <select id="wish-emoji" aria-label="Choose badge">
-            <option value="🔥">🔥</option>
+            <option value="⚡">⚡</option>
             <option value="🎮">🎮</option>
             <option value="👑">👑</option>
             <option value="🎂">🎂</option>
-            <option value="⚡">⚡</option>
+            <option value="🚀">🚀</option>
           </select>
         </div>
-        <textarea id="wish-message" rows="2" maxlength="140" placeholder="Write something epic..." required></textarea>
-        <button type="submit" class="btn btn-primary">Post Wish</button>
+        <textarea id="wish-message" rows="2" maxlength="140" placeholder="Leave an awesome birthday message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Post Shoutout</button>
       </form>
 
       <div class="wishes-list" id="wishes-list"></div>
     </section>
   </main>
 
-  <!-- Photo / Story Lightbox Modal -->
+  <!-- Collectible Card Showcase Modal -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <div class="lightbox-card">
       <button id="lightbox-close" class="lightbox-close" aria-label="Close">✕</button>
       <div id="lightbox-media" class="lightbox-media"></div>
       <div class="lightbox-body">
         <div class="lightbox-meta">
-          <strong id="lightbox-title">Moment</strong>
-          <button id="lightbox-like-btn" class="like-btn">❤️ <span id="lightbox-likes">0</span></button>
+          <div>
+            <span id="lightbox-rarity" class="rarity-pill">LEGENDARY</span>
+            <h3 id="lightbox-title">Card Title</h3>
+          </div>
+          <button id="lightbox-like-btn" class="like-btn">⚡ <span id="lightbox-likes">0</span></button>
         </div>
         <p id="lightbox-caption"></p>
       </div>
