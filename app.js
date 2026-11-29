@@ -3,7 +3,7 @@
 // ============================================================
 const CONFIG = {
   name: "P M Rehan",
-  handle: "REHAN • STAR HQ",
+  handle: "pvt.rehux__",
   avatarUrl: "photos/avatar.jpg", // 3D Star HQ avatar
   avatarEmoji: "😎",
   tagline: "6th Grade Champ • 3-Game Arcade Boss • Dec 10 Birthday Star",
@@ -130,7 +130,7 @@ function showToast(msg) {
 // PLAYER HERO & BENTO COLLECTIBLE CARDS
 // ============================================================
 function initProfile() {
-  document.title = `${CONFIG.name} • Level 12 Star HQ`;
+  document.title = `${CONFIG.handle} • ${CONFIG.name}`;
   document.getElementById("nav-handle").textContent = CONFIG.handle;
   document.getElementById("profile-name").textContent = CONFIG.name;
   document.getElementById("profile-tagline").textContent = CONFIG.tagline;
@@ -1210,7 +1210,7 @@ function initInstallApp() {
   window.addEventListener("appinstalled", () => {
     deferredPrompt = null;
     installBtn.classList.add("hidden");
-    showToast("Rehan HQ App installed! 📲🎉");
+    showToast("pvt.rehux__ App installed! 📲🎉");
   });
 
   installBtn.addEventListener("click", async () => {
