@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>P M Rehan • Level 12 Star HQ</title>
+
+  <!-- Mobile App Icons & PWA Manifest -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Rehan HQ" />
+
+  <!-- WhatsApp / Open Graph Rich Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="⚡ P M Rehan • Level 12 Star HQ 🎮" />
+  <meta property="og:description" content="Play 3 Arcade Games, collect Star Cards & try beating P M Rehan's #1 high score! Secret Dec 10 Birthday Drop inside 🎂🚀" />
+  <meta property="og:url" content="https://rehan-website.vercel.app/" />
+  <meta property="og:image" content="https://rehan-website.vercel.app/photos/share-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -73,8 +94,9 @@
       <div class="bento-stats" id="power-stats"></div>
 
       <div class="hero-actions">
-        <button class="btn btn-primary" data-jump-tab="game">🕹️ Launch 3-Game Arcade</button>
-        <button class="btn btn-secondary" id="copy-link-btn">🔗 Share HQ Link</button>
+        <button class="btn btn-primary" data-jump-tab="game">🕹️ Play 3 Games</button>
+        <button class="btn btn-whatsapp" id="wa-share-btn">💬 WhatsApp</button>
+        <button class="btn btn-secondary" id="copy-link-btn" aria-label="Copy link">🔗</button>
       </div>
     </section>
 

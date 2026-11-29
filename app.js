@@ -305,11 +305,17 @@ function initNavigation() {
     if (soundEnabled) playTone(620, 0.06);
   });
 
+  document.getElementById("wa-share-btn").addEventListener("click", () => {
+    const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+    const msg = `⚡ *${CONFIG.name}'s Official Star HQ is LIVE!* 🎮👑\n\n🏎️ Race in *Neon Turbo*\n🚀 Blast waves in *Star Blaster*\n⚡ Beat my *#1 High Score*\n🎁 Secret Dec 10 Birthday Drop inside!\n\nTap to play now 👇\n${cleanUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+
   document.getElementById("copy-link-btn").addEventListener("click", async () => {
-    const shareUrl = window.location.href;
+    const shareUrl = `${window.location.origin}${window.location.pathname}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: `${CONFIG.name} Star Zone`, url: shareUrl });
+        await navigator.share({ title: `${CONFIG.name} • Star HQ`, url: shareUrl });
         return;
       }
       await navigator.clipboard.writeText(shareUrl);

@@ -1,0 +1,24 @@
+{
+  "name": "P M Rehan • Level 12 Star HQ",
+  "short_name": "Rehan HQ",
+  "description": "P M Rehan's official Level 12 Star HQ with 3 arcade games, collectible avatar cards, and Dec 10 birthday drop.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#060913",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
