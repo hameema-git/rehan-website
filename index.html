@@ -100,17 +100,23 @@
       <div class="photo-grid" id="photo-grid"></div>
     </section>
 
-    <!-- TAB 2: Mini-Game + Leaderboard -->
+    <!-- TAB 2: Mini-Games + Leaderboard -->
     <section id="tab-game" class="tab-panel">
       <div class="game-card">
+        <div class="game-switcher" role="tablist" aria-label="Choose a mini-game">
+          <button type="button" class="game-mode-btn active" data-game="catcher">⚡ Catcher</button>
+          <button type="button" class="game-mode-btn" data-game="racing">🏎️ Neon Turbo</button>
+          <button type="button" class="game-mode-btn" data-game="shooter">🚀 Star Blaster</button>
+        </div>
+
         <div class="game-header">
           <div>
-            <h2>⚡ Star Catcher</h2>
-            <p class="muted">Tap the falling stars &amp; crowns in 20s. Avoid the bombs!</p>
+            <h2 id="game-title">⚡ Star Catcher</h2>
+            <p id="game-desc" class="muted">Tap the falling stars &amp; crowns in 20s. Avoid the bombs!</p>
           </div>
           <div class="hud">
             <div class="hud-pill">Score: <strong id="game-score">0</strong></div>
-            <div class="hud-pill">Time: <strong id="game-time">20</strong>s</div>
+            <div class="hud-pill"><span id="game-stat-label">Time</span>: <strong id="game-stat-value">20s</strong></div>
           </div>
         </div>
 
@@ -123,6 +129,12 @@
           </div>
         </div>
 
+        <!-- On-screen steer buttons for mobile Racing / Shooter -->
+        <div id="touch-pad" class="touch-pad hidden">
+          <button type="button" id="steer-left-btn" class="btn btn-secondary">◀ Left</button>
+          <button type="button" id="steer-right-btn" class="btn btn-secondary">Right ▶</button>
+        </div>
+
         <!-- Submit Score Form (shown after game ends) -->
         <form id="score-form" class="score-form hidden">
           <input id="player-name-input" type="text" maxlength="18" placeholder="Your name for the leaderboard" required />
@@ -132,7 +144,7 @@
 
       <div class="leaderboard-card">
         <div class="section-head">
-          <h3>🏆 Hall of Fame</h3>
+          <h3 id="lb-heading">🏆 Hall of Fame • Catcher</h3>
           <span class="muted">Local device scores</span>
         </div>
         <ol class="leaderboard-list" id="leaderboard-list"></ol>

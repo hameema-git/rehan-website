@@ -29,12 +29,26 @@ const CONFIG = {
     { id: "p5", title: "Night Drip", emoji: "🚗", gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)", image: "photos/drip.jpg", caption: "Fit check on point!", likes: 71 },
     { id: "p6", title: "Add Trip Pic", emoji: "✈️", gradient: "linear-gradient(135deg, #f97316, #eab308)", image: "", caption: "Swap in a favourite family trip photo here!", likes: 29 }
   ],
-  starterLeaderboard: [
-    { name: "Rehux", score: 180, isStar: true },
-    { name: "Aarav", score: 130 },
-    { name: "Zayn", score: 110 },
-    { name: "Kabir", score: 85 }
-  ],
+  starterLeaderboards: {
+    catcher: [
+      { name: "Rehux", score: 180, isStar: true },
+      { name: "Aarav", score: 130 },
+      { name: "Zayn", score: 110 },
+      { name: "Kabir", score: 85 }
+    ],
+    racing: [
+      { name: "Rehux", score: 320, isStar: true },
+      { name: "Aarav", score: 250 },
+      { name: "Kabir", score: 190 },
+      { name: "Zayn", score: 140 }
+    ],
+    shooter: [
+      { name: "Rehux", score: 350, isStar: true },
+      { name: "Zayn", score: 270 },
+      { name: "Aarav", score: 210 },
+      { name: "Kabir", score: 150 }
+    ]
+  },
   starterWishes: [
     { author: "Uncle", emoji: "⚡", text: "Happy 12th Birthday! Built this Star Zone just for you — show your squad!" },
     { author: "Family", emoji: "🎂", text: "Level 12 unlocked! Keep shining and smiling!" }
@@ -45,7 +59,7 @@ const CONFIG = {
 // STATE & STORAGE HELPERS
 // ============================================================
 const STORAGE_KEYS = {
-  leaderboard: "rehux_star_leaderboard_v1",
+  leaderboards: "rehux_star_leaderboards_v2",
   wishes: "rehux_star_wishes_v1",
   likes: "rehux_star_likes_v1"
 };
@@ -70,7 +84,7 @@ function saveJSON(key, value) {
   }
 }
 
-let leaderboard = loadJSON(STORAGE_KEYS.leaderboard, CONFIG.starterLeaderboard);
+let leaderboards = loadJSON(STORAGE_KEYS.leaderboards, CONFIG.starterLeaderboards);
 let wishes = loadJSON(STORAGE_KEYS.wishes, CONFIG.starterWishes);
 let savedLikes = loadJSON(STORAGE_KEYS.likes, {});
 
@@ -362,55 +376,113 @@ function initLockOverlay() {
 }
 
 // ============================================================
-// MINI-GAME: STAR CATCHER + LEADERBOARD
+// MINI-GAMES: CATCHER + NEON TURBO RACING + STAR BLASTER
 // ============================================================
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
 
-let gameState = {
-  running: false,
-  score: 0,
-  timeLeft: 20,
-  items: [],
-  popups: [],
-  lastSpawn: 0,
-  timerInterval: null,
-  rafId: null
+const GAME_MODES = {
+  catcher: {
+    title: "⚡ Star Catcher",
+    shortLabel: "Catcher",
+    desc: "Tap the falling stars & crowns in 20s. Avoid the bombs!",
+    statLabel: "Time",
+    initialStat: "20s",
+    touchPad: false
+  },
+  racing: {
+    title: "🏎️ Neon Turbo",
+    shortLabel: "Neon Turbo",
+    desc: "Switch lanes to dodge cars & grab ⚡ boosts! (Tap sides or ◀ ▶)",
+    statLabel: "Shields",
+    initialStat: "❤️❤️❤️",
+    touchPad: true
+  },
+  shooter: {
+    title: "🚀 Star Blaster",
+    shortLabel: "Star Blaster",
+    desc: "Slide or use ◀ ▶ to steer your starfighter & blast alien waves!",
+    statLabel: "Shields",
+    initialStat: "❤️❤️❤️",
+    touchPad: true
+  }
 };
 
-const ITEM_TYPES = [
+const CATCHER_ITEMS = [
   { emoji: "⭐", points: 10, radius: 22, speed: 2.3, weight: 0.62 },
   { emoji: "👑", points: 25, radius: 24, speed: 3.1, weight: 0.18 },
   { emoji: "💣", points: -20, radius: 22, speed: 2.7, weight: 0.20 }
 ];
 
-function pickItemType() {
-  const r = Math.random();
-  let sum = 0;
-  for (const t of ITEM_TYPES) {
-    sum += t.weight;
-    if (r <= sum) return t;
+const LANES = [105, 210, 315];
+
+let currentMode = "catcher";
+let inputState = { left: false, right: false, pointerActive: false };
+
+let gameState = {
+  running: false,
+  score: 0,
+  timeLeft: 20,
+  lives: 3,
+  invulnUntil: 0,
+  items: [],
+  popups: [],
+  bullets: [],
+  starsBg: Array.from({ length: 28 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    s: 1 + Math.random() * 2
+  })),
+  roadOffset: 0,
+  lane: 1,
+  playerX: 210,
+  lastSpawn: 0,
+  lastShot: 0,
+  lastTickScore: 0,
+  timerInterval: null,
+  rafId: null
+};
+
+function getBoard(mode = currentMode) {
+  if (!Array.isArray(leaderboards[mode])) {
+    leaderboards[mode] = [...(CONFIG.starterLeaderboards[mode] || [])];
   }
-  return ITEM_TYPES[0];
+  return leaderboards[mode];
 }
 
-function spawnItem() {
-  const t = pickItemType();
-  gameState.items.push({
-    ...t,
-    x: 34 + Math.random() * (canvas.width - 68),
-    y: -24,
-    vy: t.speed + Math.random() * 1.4
+function getTopScore(mode = currentMode) {
+  const sorted = [...getBoard(mode)].sort((a, b) => b.score - a.score);
+  return sorted.length ? sorted[0].score : 0;
+}
+
+function addPopup(x, y, text, color = "#00e5ff") {
+  gameState.popups.push({ x, y, text, color, alpha: 1 });
+}
+
+function updatePopups() {
+  gameState.popups = gameState.popups.filter((p) => {
+    p.y -= 1.2;
+    p.alpha -= 0.03;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.font = "bold 18px sans-serif";
+    ctx.fillStyle = p.color;
+    ctx.textAlign = "center";
+    ctx.fillText(p.text, p.x, p.y);
+    ctx.restore();
+    return p.alpha > 0;
   });
 }
 
+function renderLives(lives) {
+  return lives > 0 ? "❤️".repeat(lives) : "💔";
+}
+
 function renderLeaderboard() {
-  const sorted = [...leaderboard].sort((a, b) => b.score - a.score).slice(0, 7);
+  const sorted = [...getBoard()].sort((a, b) => b.score - a.score).slice(0, 7);
   const list = document.getElementById("leaderboard-list");
   list.innerHTML = "";
-
-  const topScore = sorted.length ? sorted[0].score : 0;
-  document.getElementById("champ-score-label").textContent = topScore;
+  document.getElementById("lb-heading").textContent = `🏆 Hall of Fame • ${GAME_MODES[currentMode].shortLabel}`;
 
   sorted.forEach((entry, idx) => {
     const li = document.createElement("li");
@@ -437,18 +509,132 @@ function renderLeaderboard() {
   });
 }
 
-function gameLoop(timestamp) {
-  if (!gameState.running) return;
+function stopCurrentGame() {
+  gameState.running = false;
+  clearInterval(gameState.timerInterval);
+  cancelAnimationFrame(gameState.rafId);
+}
+
+function selectGameMode(mode) {
+  if (!GAME_MODES[mode]) return;
+  stopCurrentGame();
+  currentMode = mode;
+  const meta = GAME_MODES[mode];
+
+  document.querySelectorAll(".game-mode-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.game === mode);
+  });
+
+  document.getElementById("game-title").textContent = meta.title;
+  document.getElementById("game-desc").textContent = meta.desc;
+  document.getElementById("game-score").textContent = "0";
+  document.getElementById("game-stat-label").textContent = meta.statLabel;
+  document.getElementById("game-stat-value").textContent = meta.initialStat;
+  document.getElementById("touch-pad").classList.toggle("hidden", !meta.touchPad);
+  document.getElementById("score-form").classList.add("hidden");
+
+  document.getElementById("game-overlay-title").textContent = `Can you beat ${CONFIG.name}?`;
+  document.getElementById("game-overlay-text").textContent = `Current #1 Score: ${getTopScore(mode)} pts`;
+  document.getElementById("start-game-btn").textContent = "▶ Start Round";
+  document.getElementById("game-overlay").classList.remove("hidden");
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  renderLeaderboard();
+}
 
-  // Spawn items roughly every 460ms
+function endGame(reasonTitle = "Round Over!") {
+  stopCurrentGame();
+
+  const overlay = document.getElementById("game-overlay");
+  document.getElementById("game-overlay-title").textContent = `${reasonTitle} Score: ${gameState.score}`;
+  const champ = [...getBoard()].sort((a, b) => b.score - a.score)[0];
+  const beatChamp = champ && gameState.score > champ.score;
+  document.getElementById("game-overlay-text").textContent = beatChamp
+    ? `🔥 NEW RECORD! You beat ${champ.name}!`
+    : "Save your score below or try again!";
+
+  document.getElementById("start-game-btn").textContent = "↻ Play Again";
+  overlay.classList.remove("hidden");
+  document.getElementById("score-form").classList.remove("hidden");
+  playTone(beatChamp ? 880 : 320, 0.16, "triangle");
+}
+
+// --- Draw Helpers for Racing & Shooter ---
+function drawNeonCar(x, y, bodyColor, glowColor, isPlayer) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.shadowColor = glowColor;
+  ctx.shadowBlur = 12;
+
+  // Car body
+  ctx.fillStyle = bodyColor;
+  ctx.beginPath();
+  ctx.roundRect(-18, -28, 36, 56, 9);
+  ctx.fill();
+
+  // Windshield
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#0b0d17";
+  ctx.beginPath();
+  ctx.roundRect(-13, isPlayer ? -14 : -4, 26, 16, 4);
+  ctx.fill();
+
+  // Headlights / taillights
+  ctx.fillStyle = isPlayer ? "#fef08a" : "#ff4d8d";
+  const lightY = isPlayer ? -28 : 24;
+  ctx.fillRect(-13, lightY, 7, 4);
+  ctx.fillRect(6, lightY, 7, 4);
+  ctx.restore();
+}
+
+function drawStarfighter(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.shadowColor = "#00e5ff";
+  ctx.shadowBlur = 12;
+
+  ctx.fillStyle = "#00e5ff";
+  ctx.beginPath();
+  ctx.moveTo(0, -24);
+  ctx.lineTo(20, 18);
+  ctx.lineTo(6, 12);
+  ctx.lineTo(0, 20);
+  ctx.lineTo(-6, 12);
+  ctx.lineTo(-20, 18);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#ff4d8d";
+  ctx.beginPath();
+  ctx.arc(0, -4, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+// --- Per-Mode Frame Loops ---
+function pickCatcherItem() {
+  const r = Math.random();
+  let sum = 0;
+  for (const t of CATCHER_ITEMS) {
+    sum += t.weight;
+    if (r <= sum) return t;
+  }
+  return CATCHER_ITEMS[0];
+}
+
+function stepCatcher(timestamp) {
   if (timestamp - gameState.lastSpawn > 460) {
-    spawnItem();
+    const t = pickCatcherItem();
+    gameState.items.push({
+      ...t,
+      x: 34 + Math.random() * (canvas.width - 68),
+      y: -24,
+      vy: t.speed + Math.random() * 1.4
+    });
     gameState.lastSpawn = timestamp;
   }
 
-  // Update & draw falling targets
   gameState.items = gameState.items.filter((item) => {
     item.y += item.vy;
     ctx.font = "32px sans-serif";
@@ -457,104 +643,359 @@ function gameLoop(timestamp) {
     ctx.fillText(item.emoji, item.x, item.y);
     return item.y < canvas.height + 30;
   });
+}
 
-  // Update & draw score popups
-  gameState.popups = gameState.popups.filter((p) => {
-    p.y -= 1.2;
-    p.alpha -= 0.03;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, p.alpha);
-    ctx.font = "bold 18px sans-serif";
-    ctx.fillStyle = p.points > 0 ? "#00e5ff" : "#ff4d8d";
-    ctx.textAlign = "center";
-    ctx.fillText(p.points > 0 ? `+${p.points}` : `${p.points}`, p.x, p.y);
-    ctx.restore();
-    return p.alpha > 0;
+function stepRacing(timestamp) {
+  const speedBoost = Math.min(3.5, gameState.score / 120);
+  const roadSpeed = 4.5 + speedBoost;
+
+  // Survival score tick every 120ms
+  if (timestamp - gameState.lastTickScore > 120) {
+    gameState.score += 1;
+    document.getElementById("game-score").textContent = gameState.score;
+    gameState.lastTickScore = timestamp;
+  }
+
+  // Draw neon highway
+  ctx.fillStyle = "#11162b";
+  ctx.fillRect(55, 0, 310, canvas.height);
+
+  ctx.strokeStyle = "#00e5ff";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(55, 0);
+  ctx.lineTo(55, canvas.height);
+  ctx.moveTo(365, 0);
+  ctx.lineTo(365, canvas.height);
+  ctx.stroke();
+
+  gameState.roadOffset = (gameState.roadOffset + roadSpeed) % 44;
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([22, 22]);
+  ctx.lineDashOffset = -gameState.roadOffset;
+  [158, 262].forEach((lx) => {
+    ctx.beginPath();
+    ctx.moveTo(lx, 0);
+    ctx.lineTo(lx, canvas.height);
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+
+  // Smooth lane interpolation
+  const targetX = LANES[gameState.lane];
+  gameState.playerX += (targetX - gameState.playerX) * 0.28;
+
+  // Spawn cars or boost orbs (always keep at least 1 lane open)
+  const spawnInterval = Math.max(520, 860 - speedBoost * 80);
+  if (timestamp - gameState.lastSpawn > spawnInterval) {
+    const laneIdx = Math.floor(Math.random() * 3);
+    const isOrb = Math.random() < 0.25;
+    gameState.items.push({
+      kind: isOrb ? "orb" : "car",
+      x: LANES[laneIdx],
+      y: -36,
+      vy: isOrb ? roadSpeed : roadSpeed * 0.92,
+      color: Math.random() < 0.5 ? "#ff4d8d" : "#f59e0b"
+    });
+    gameState.lastSpawn = timestamp;
+  }
+
+  // Draw player racer (blink when invulnerable)
+  const isInvuln = timestamp < gameState.invulnUntil;
+  if (!isInvuln || Math.floor(timestamp / 90) % 2 === 0) {
+    drawNeonCar(gameState.playerX, 300, "#00e5ff", "#00e5ff", true);
+  }
+
+  // Update traffic & pickups
+  gameState.items = gameState.items.filter((item) => {
+    item.y += item.vy;
+    if (item.kind === "orb") {
+      ctx.font = "28px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("⚡", item.x, item.y);
+    } else {
+      drawNeonCar(item.x, item.y, item.color, item.color, false);
+    }
+
+    const hitX = Math.abs(item.x - gameState.playerX) < 30;
+    const hitY = Math.abs(item.y - 300) < 42;
+    if (hitX && hitY) {
+      if (item.kind === "orb") {
+        gameState.score += 15;
+        document.getElementById("game-score").textContent = gameState.score;
+        addPopup(item.x, item.y, "+15 ⚡", "#fbbf24");
+        playTone(840, 0.08, "triangle");
+        return false;
+      }
+      if (!isInvuln) {
+        gameState.lives -= 1;
+        gameState.invulnUntil = timestamp + 1100;
+        document.getElementById("game-stat-value").textContent = renderLives(gameState.lives);
+        addPopup(gameState.playerX, 270, "CRASH!", "#ff4d8d");
+        playTone(150, 0.18, "sawtooth");
+        if (gameState.lives <= 0) {
+          endGame("Crashed!");
+        }
+        return false;
+      }
+    }
+    return item.y < canvas.height + 50;
+  });
+}
+
+function stepShooter(timestamp) {
+  // Moving starfield background
+  ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+  gameState.starsBg.forEach((st) => {
+    st.y += st.s;
+    if (st.y > canvas.height) {
+      st.y = 0;
+      st.x = Math.random() * canvas.width;
+    }
+    ctx.fillRect(st.x, st.y, st.s, st.s);
   });
 
+  // Keyboard or touch-pad steering
+  if (inputState.left) gameState.playerX = Math.max(28, gameState.playerX - 6);
+  if (inputState.right) gameState.playerX = Math.min(canvas.width - 28, gameState.playerX + 6);
+
+  // Auto-fire plasma lasers
+  if (timestamp - gameState.lastShot > 210) {
+    gameState.bullets.push({ x: gameState.playerX, y: 294 });
+    gameState.lastShot = timestamp;
+    playTone(960, 0.03, "square");
+  }
+
+  // Spawn alien wave
+  const spawnRate = Math.max(460, 820 - gameState.score * 0.7);
+  if (timestamp - gameState.lastSpawn > spawnRate) {
+    const roll = Math.random();
+    const enemy = roll < 0.2
+      ? { emoji: "🛸", hp: 2, points: 30, vy: 1.5 }
+      : roll < 0.65
+        ? { emoji: "👾", hp: 1, points: 15, vy: 2.0 + Math.random() * 0.8 }
+        : { emoji: "☄️", hp: 1, points: 10, vy: 2.4 + Math.random() * 0.9 };
+
+    gameState.items.push({
+      ...enemy,
+      x: 30 + Math.random() * (canvas.width - 60),
+      y: -24
+    });
+    gameState.lastSpawn = timestamp;
+  }
+
+  // Update bullets
+  ctx.fillStyle = "#00e5ff";
+  gameState.bullets = gameState.bullets.filter((b) => {
+    b.y -= 7.8;
+    ctx.fillRect(b.x - 2.5, b.y - 8, 5, 14);
+    return b.y > -20;
+  });
+
+  // Draw player starfighter
+  const isInvuln = timestamp < gameState.invulnUntil;
+  if (!isInvuln || Math.floor(timestamp / 90) % 2 === 0) {
+    drawStarfighter(gameState.playerX, 320);
+  }
+
+  // Update enemies & collisions
+  const nextEnemies = [];
+  for (const en of gameState.items) {
+    en.y += en.vy;
+
+    // Bullet collision
+    let destroyed = false;
+    for (let i = gameState.bullets.length - 1; i >= 0; i--) {
+      const b = gameState.bullets[i];
+      if (Math.hypot(b.x - en.x, b.y - en.y) < 22) {
+        gameState.bullets.splice(i, 1);
+        en.hp -= 1;
+        if (en.hp <= 0) {
+          gameState.score += en.points;
+          document.getElementById("game-score").textContent = gameState.score;
+          addPopup(en.x, en.y, `+${en.points}`, "#00e5ff");
+          playTone(620, 0.06, "triangle");
+          destroyed = true;
+          break;
+        } else {
+          playTone(420, 0.04, "triangle");
+        }
+      }
+    }
+    if (destroyed) continue;
+
+    // Player collision or breach
+    const hitShip = !isInvuln && Math.hypot(en.x - gameState.playerX, en.y - 320) < 28;
+    const breached = en.y >= canvas.height + 10;
+    if (hitShip || breached) {
+      gameState.lives -= 1;
+      if (hitShip) gameState.invulnUntil = timestamp + 900;
+      document.getElementById("game-stat-value").textContent = renderLives(gameState.lives);
+      addPopup(en.x, 315, "HIT!", "#ff4d8d");
+      playTone(170, 0.15, "sawtooth");
+      if (gameState.lives <= 0) {
+        endGame("Ship Down!");
+        return;
+      }
+      continue;
+    }
+
+    ctx.font = "30px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(en.emoji, en.x, en.y);
+    nextEnemies.push(en);
+  }
+  gameState.items = nextEnemies;
+}
+
+function gameLoop(timestamp) {
+  if (!gameState.running) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (currentMode === "catcher") stepCatcher(timestamp);
+  else if (currentMode === "racing") stepRacing(timestamp);
+  else if (currentMode === "shooter") stepShooter(timestamp);
+
+  if (!gameState.running) return;
+  updatePopups();
   gameState.rafId = requestAnimationFrame(gameLoop);
 }
 
-function endGame() {
-  gameState.running = false;
-  clearInterval(gameState.timerInterval);
-  cancelAnimationFrame(gameState.rafId);
-
-  const overlay = document.getElementById("game-overlay");
-  document.getElementById("game-overlay-title").textContent = `Time's Up! Score: ${gameState.score}`;
-  const champ = [...leaderboard].sort((a, b) => b.score - a.score)[0];
-  const beatChamp = champ && gameState.score > champ.score;
-  document.getElementById("game-overlay-text").textContent = beatChamp
-    ? `🔥 NEW RECORD! You beat ${champ.name}!`
-    : `Save your score below or try again!`;
-
-  document.getElementById("start-game-btn").textContent = "↻ Play Again";
-  overlay.classList.remove("hidden");
-  document.getElementById("score-form").classList.remove("hidden");
-  playTone(beatChamp ? 880 : 440, 0.16, "triangle");
-}
-
 function startGame() {
-  clearInterval(gameState.timerInterval);
-  cancelAnimationFrame(gameState.rafId);
+  stopCurrentGame();
 
+  const meta = GAME_MODES[currentMode];
   gameState = {
+    ...gameState,
     running: true,
     score: 0,
     timeLeft: 20,
+    lives: 3,
+    invulnUntil: 0,
     items: [],
     popups: [],
-    lastSpawn: 0,
+    bullets: [],
+    roadOffset: 0,
+    lane: 1,
+    playerX: 210,
+    lastSpawn: performance.now(),
+    lastShot: 0,
+    lastTickScore: performance.now(),
     timerInterval: null,
     rafId: null
   };
 
   document.getElementById("game-score").textContent = "0";
-  document.getElementById("game-time").textContent = "20";
+  document.getElementById("game-stat-label").textContent = meta.statLabel;
+  document.getElementById("game-stat-value").textContent = meta.initialStat;
   document.getElementById("game-overlay").classList.add("hidden");
   document.getElementById("score-form").classList.add("hidden");
   playTone(520, 0.08, "triangle");
 
-  gameState.timerInterval = setInterval(() => {
-    gameState.timeLeft -= 1;
-    document.getElementById("game-time").textContent = gameState.timeLeft;
-    if (gameState.timeLeft <= 0) {
-      endGame();
-    }
-  }, 1000);
+  if (currentMode === "catcher") {
+    gameState.timerInterval = setInterval(() => {
+      gameState.timeLeft -= 1;
+      document.getElementById("game-stat-value").textContent = `${gameState.timeLeft}s`;
+      if (gameState.timeLeft <= 0) {
+        endGame("Time's Up!");
+      }
+    }, 1000);
+  }
 
   gameState.rafId = requestAnimationFrame(gameLoop);
 }
 
+function shiftLane(dir) {
+  if (!gameState.running || currentMode !== "racing") return;
+  const next = Math.max(0, Math.min(2, gameState.lane + dir));
+  if (next !== gameState.lane) {
+    gameState.lane = next;
+    playTone(460, 0.04, "sine");
+  }
+}
+
 function initGame() {
-  renderLeaderboard();
+  selectGameMode("catcher");
+
+  document.querySelectorAll(".game-mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => selectGameMode(btn.dataset.game));
+  });
+
   document.getElementById("start-game-btn").addEventListener("click", startGame);
 
+  // Canvas pointer controls (shared cleanly across all 3 modes)
   canvas.addEventListener("pointerdown", (e) => {
     if (!gameState.running) return;
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
 
-    for (let i = gameState.items.length - 1; i >= 0; i--) {
-      const item = gameState.items[i];
-      const dist = Math.hypot(item.x - x, item.y - y);
-      if (dist <= item.radius + 14) {
-        gameState.score = Math.max(0, gameState.score + item.points);
-        document.getElementById("game-score").textContent = gameState.score;
-        gameState.popups.push({ x: item.x, y: item.y, points: item.points, alpha: 1 });
-        gameState.items.splice(i, 1);
-
-        if (item.points > 0) {
-          playTone(item.points >= 25 ? 920 : 660, 0.07, "triangle");
-        } else {
-          playTone(180, 0.14, "sawtooth");
+    if (currentMode === "catcher") {
+      for (let i = gameState.items.length - 1; i >= 0; i--) {
+        const item = gameState.items[i];
+        if (Math.hypot(item.x - x, item.y - y) <= item.radius + 14) {
+          gameState.score = Math.max(0, gameState.score + item.points);
+          document.getElementById("game-score").textContent = gameState.score;
+          addPopup(item.x, item.y, item.points > 0 ? `+${item.points}` : `${item.points}`, item.points > 0 ? "#00e5ff" : "#ff4d8d");
+          gameState.items.splice(i, 1);
+          playTone(item.points >= 25 ? 920 : item.points > 0 ? 660 : 180, item.points > 0 ? 0.07 : 0.14, item.points > 0 ? "triangle" : "sawtooth");
+          break;
         }
-        break;
       }
+    } else if (currentMode === "racing") {
+      shiftLane(x < canvas.width / 2 ? -1 : 1);
+    } else if (currentMode === "shooter") {
+      inputState.pointerActive = true;
+      gameState.playerX = Math.max(28, Math.min(canvas.width - 28, x));
     }
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!gameState.running || currentMode !== "shooter" || !inputState.pointerActive) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    gameState.playerX = Math.max(28, Math.min(canvas.width - 28, x));
+  });
+
+  window.addEventListener("pointerup", () => {
+    inputState.pointerActive = false;
+  });
+
+  // On-screen touch steer buttons
+  const leftBtn = document.getElementById("steer-left-btn");
+  const rightBtn = document.getElementById("steer-right-btn");
+
+  leftBtn.addEventListener("pointerdown", () => {
+    if (currentMode === "racing") shiftLane(-1);
+    else inputState.left = true;
+  });
+  rightBtn.addEventListener("pointerdown", () => {
+    if (currentMode === "racing") shiftLane(1);
+    else inputState.right = true;
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => {
+    leftBtn.addEventListener(ev, () => { inputState.left = false; });
+    rightBtn.addEventListener(ev, () => { inputState.right = false; });
+  });
+
+  // Keyboard controls for desktop play
+  window.addEventListener("keydown", (e) => {
+    if (!gameState.running) return;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+      if (currentMode === "racing" && !e.repeat) shiftLane(-1);
+      else inputState.left = true;
+    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+      if (currentMode === "racing" && !e.repeat) shiftLane(1);
+      else inputState.right = true;
+    }
+  });
+
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") inputState.left = false;
+    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") inputState.right = false;
   });
 
   document.getElementById("score-form").addEventListener("submit", (e) => {
@@ -563,10 +1004,11 @@ function initGame() {
     const name = input.value.trim();
     if (!name) return;
 
-    leaderboard.push({ name, score: gameState.score });
-    leaderboard.sort((a, b) => b.score - a.score);
-    leaderboard = leaderboard.slice(0, 10);
-    saveJSON(STORAGE_KEYS.leaderboard, leaderboard);
+    const board = getBoard();
+    board.push({ name, score: gameState.score });
+    board.sort((a, b) => b.score - a.score);
+    leaderboards[currentMode] = board.slice(0, 10);
+    saveJSON(STORAGE_KEYS.leaderboards, leaderboards);
 
     input.value = "";
     document.getElementById("score-form").classList.add("hidden");

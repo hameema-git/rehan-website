@@ -434,6 +434,44 @@ body {
   padding: 16px;
 }
 
+.game-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.game-mode-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 11px;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.game-mode-btn.active {
+  color: #fff;
+  border-color: var(--accent-3);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.4), rgba(0, 229, 255, 0.2));
+}
+
+.touch-pad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.touch-pad .btn {
+  padding: 12px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
 .leaderboard-card {
   margin-top: 14px;
 }
